@@ -1,59 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKDHFC0QQY"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-YKDHFC0QQY');
-    </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Francal Distribuidora - Catálogo & Espelhos de Pedidos</title>
+    <title>Francal Distribuidora - Catálogo & Espelhos de Pedidos (Estático)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <style>
         :root {
-            --bg: #f4f6f9;
-            --white: #ffffff;
-            --text-main: #2d3748;
-            --text-muted: #718096;
-            --border-color: #e2e8f0;
-            --francal-blue: #101a35;
-            --francal-red: #e62328;
+            --bg: #f4f6f9; --white: #ffffff; --text-main: #2d3748; --text-muted: #718096;
+            --border-color: #e2e8f0; --francal-blue: #101a35; --francal-red: #e62328;
         }
-
-        body.tema-calcados {
-            --primary: var(--francal-blue); --accent: var(--francal-red); --success: #2ec4b6;
-        }
-        body.tema-alimentos {
-            --primary: #1e3a8a; --accent: #f59e0b; --success: #10b981;
-        }
-
+        body.tema-calcados { --primary: var(--francal-blue); --accent: var(--francal-red); --success: #2ec4b6; }
+        body.tema-alimentos { --primary: #1e3a8a; --accent: #f59e0b; --success: #10b981; }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Inter', sans-serif; }
-        body {
-            background-color: var(--bg);
-            margin: 0;
-            color: var(--text-main);
-            padding-bottom: 100px;
-        }
-
+        body { background-color: var(--bg); margin: 0; color: var(--text-main); padding-bottom: 100px; }
         #tela-selecao {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             min-height: 100vh; background: radial-gradient(circle, #1a2a4a 0%, #0a1128 100%);
             padding: 20px 14px; text-align: center;
         }
-        #tela-selecao h1 { color: white; margin-bottom: 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+        #tela-selecao h1 { color: white; margin-bottom: 6px; font-size: 26px; font-weight: 700; }
         #tela-selecao p { color: #94a3b8; margin-bottom: 20px; font-size: 13.5px; }
-
-        .menu-botoes-row {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-            width: 100%; max-width: 720px; margin-bottom: 18px;
-        }
+        .menu-botoes-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; max-width: 720px; margin-bottom: 18px; }
         .btn-menu {
             flex: 1 1 260px; max-width: 340px; padding: 16px 18px; border: none; border-radius: 16px;
             font-size: 15px; font-weight: 600; color: white; cursor: pointer; transition: all 0.25s ease;
@@ -62,20 +33,13 @@
         .btn-menu:hover { transform: translateY(-2px); }
         .btn-menu-alimentos { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
         .btn-menu-calcados { background: linear-gradient(135deg, var(--francal-red), #b91c1c); }
-
         .painel-pesquisa-menu {
             width: 100%; max-width: 700px; background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px;
             padding: 14px; text-align: left; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
         }
-        .painel-topo-acesso {
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-            margin-bottom: 10px;
-        }
-        .painel-pesquisa-titulo {
-            color: #e2e8f0; font-size: 11.5px; font-weight: 600; letter-spacing: 0.3px;
-            text-transform: uppercase; display: flex; align-items: center; gap: 8px; line-height: 1.4;
-        }
+        .painel-topo-acesso { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .painel-pesquisa-titulo { color: #e2e8f0; font-size: 11.5px; font-weight: 600; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
         .barra-sessao-usuario {
             display: none; align-items: center; gap: 8px; flex-wrap: wrap;
             background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
@@ -85,382 +49,113 @@
             background: rgba(239, 68, 68, 0.25); border: 1px solid rgba(248, 113, 113, 0.5);
             color: #fecaca; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
         }
-        .btn-sair-sessao:hover { background: rgba(239, 68, 68, 0.45); color: #ffffff; }
-
-        .box-login-senha {
-            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        .box-login-senha, .controles-pesquisa-menu { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .controles-pesquisa-menu { display: none; }
+        .input-senha-wrap, .input-cliente-menu-wrap {
+            flex: 1 1 220px; display: flex; align-items: center; background: #ffffff; border-radius: 12px; padding: 3px 10px;
         }
-        .input-senha-wrap {
-            flex: 1 1 220px; position: relative; display: flex; align-items: center;
-            background: #ffffff; border-radius: 12px; padding: 3px 10px;
-        }
-        .input-senha-acesso {
-            width: 100%; border: none; outline: none; padding: 9px 6px;
-            font-size: 14px; color: #0f172a; background: transparent;
+        .input-senha-acesso, .input-cliente-menu {
+            width: 100%; border: none; outline: none; padding: 9px 6px; font-size: 14px; color: #0f172a; background: transparent;
         }
         .btn-entrar-senha {
             background: #10b981; color: #ffffff; border: none; border-radius: 12px;
-            padding: 12px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 12px 16px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
         }
-        .btn-entrar-senha:hover { background: #059669; }
-        .msg-erro-login {
-            width: 100%; color: #fca5a5; font-size: 12px; font-weight: 600; margin-top: 6px; display: none;
-        }
-
-        .controles-pesquisa-menu {
-            display: none; flex-wrap: wrap; gap: 10px; align-items: center;
-        }
-        .input-cliente-menu-wrap {
-            flex: 1 1 230px; position: relative; display: flex; align-items: center;
-            background: #ffffff; border-radius: 12px; padding: 3px 10px;
-        }
-        .input-cliente-menu {
-            width: 100%; border: none; outline: none; padding: 9px 6px;
-            font-size: 14px; color: #0f172a; background: transparent;
-        }
+        .msg-erro-login { width: 100%; color: #fca5a5; font-size: 12px; font-weight: 600; margin-top: 6px; display: none; }
+        .status-carga-dados { width: 100%; color: #cbd5e1; font-size: 11.5px; margin-top: 8px; display: none; }
         .select-limite-pedidos {
-            background: #ffffff; color: #0f172a; border: none; border-radius: 12px;
-            padding: 12px 12px; font-size: 13px; font-weight: 600; outline: none; cursor: pointer;
-            min-width: 150px;
+            background: #ffffff; color: #0f172a; border: none; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 600; min-width: 150px;
         }
         .btn-lupa-pesquisar {
             background: #f59e0b; color: #0f172a; border: none; border-radius: 12px;
-            padding: 12px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;
+            padding: 12px 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
         }
-        .btn-lupa-pesquisar:hover { background: #fbbf24; }
-
         .resultados-rapidos-menu {
             display: none; margin-top: 12px; background: #ffffff; color: #0f172a;
             border-radius: 12px; max-height: 250px; overflow-y: auto; border: 1px solid #cbd5e1;
         }
         .item-resultado-cliente {
-            width: 100%; text-align: left; background: #ffffff; border: none;
-            border-bottom: 1px solid #f1f5f9; padding: 11px 13px; cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            width: 100%; text-align: left; background: #ffffff; border: none; border-bottom: 1px solid #f1f5f9;
+            padding: 11px 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
         }
-        .item-resultado-cliente:last-child { border-bottom: none; }
         .item-resultado-cliente:hover { background: #eff6ff; }
         .item-resultado-titulo { font-size: 13px; font-weight: 700; color: #0f172a; }
         .item-resultado-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
-        .item-resultado-badge {
-            background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 700;
-            padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
-        }
-
+        .item-resultado-badge { background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
         .top-actions { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto 12px; }
         .btn-voltar, .btn-limpar {
             background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.15); padding: 8px 14px; border-radius: 10px;
-            color: white; font-size: 12px; font-weight: 500; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s;
+            color: white; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn-voltar:hover, .btn-limpar:hover { background: rgba(255,255,255,0.25); }
-
         .secao-catalogo { display: none; }
-
-        .header {
-            background: var(--primary); color: white; padding: 18px 20px 12px;
-            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            text-align: center;
-        }
-        .header h1 { margin: 0 0 16px; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
-
+        .header { background: var(--primary); color: white; padding: 18px 20px 12px; position: sticky; top: 0; z-index: 1000; text-align: center; }
+        .header h1 { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
         .busca-container { max-width: 1400px; margin: 0 auto; background: rgba(255,255,255,0.08); padding: 14px; border-radius: 16px; text-align: left; }
         .input-wrapper { position: relative; display: flex; align-items: center; }
         .input-wrapper i { position: absolute; left: 16px; color: #94a3b8; font-size: 16px; }
-        .inputBusca {
-            width: 100%; padding: 12px 14px 12px 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); font-size: 14px; background: var(--white); color: var(--text-main); outline: none;
-        }
-
+        .inputBusca { width: 100%; padding: 12px 14px 12px 46px; border-radius: 12px; border: none; font-size: 14px; background: var(--white); color: var(--text-main); outline: none; }
         .container-filtros-extras { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 12px; }
         .filtro-linha { display: flex; align-items: center; gap: 10px; }
         .filtro-linha label { font-size: 11px; font-weight: 600; color: #cbd5e1; }
         .filtro-inputs { display: flex; gap: 6px; align-items: center; }
-        .filtro-inputs input { width: 85px; padding: 7px; border-radius: 8px; border: none; text-align: center; font-size: 13px; font-weight: 500; outline: none; }
-
-        .filtros-abas { max-width: 1400px; margin: 0 auto; display: flex; overflow-x: auto; gap: 8px; padding: 14px 0 4px; scrollbar-width: none; }
-        .btn-filtro { padding: 7px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #e2e8f0; white-space: nowrap; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
-        .btn-filtro.active { background: var(--white); color: var(--primary); font-weight: 600; border-color: var(--white); }
-
+        .filtro-inputs input { width: 85px; padding: 7px; border-radius: 8px; border: none; text-align: center; font-size: 13px; }
+        .filtros-abas { max-width: 1400px; margin: 0 auto; display: flex; overflow-x: auto; gap: 8px; padding: 14px 0 4px; }
+        .btn-filtro { padding: 7px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #e2e8f0; white-space: nowrap; font-size: 12px; cursor: pointer; }
+        .btn-filtro.active { background: var(--white); color: var(--primary); font-weight: 600; }
         .container { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; padding: 20px; max-width: 1400px; margin: 0 auto; }
         .empty-state { display: none; text-align: center; padding: 60px 20px; color: var(--text-muted); font-size: 15px; }
-
-        .card {
-            background: var(--white); border-radius: 20px; overflow: hidden; display: flex; align-items: stretch; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid var(--border-color);
-        }
-        .card-foto {
-            width: 140px; min-width: 140px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; cursor: zoom-in; border-right: 1px solid #f1f5f9; padding: 12px;
-        }
+        .card { background: var(--white); border-radius: 20px; overflow: hidden; display: flex; border: 1px solid var(--border-color); }
+        .card-foto { width: 140px; min-width: 140px; background: #fff; display: flex; align-items: center; justify-content: center; position: relative; cursor: zoom-in; border-right: 1px solid #f1f5f9; padding: 12px; }
         .card-foto img { max-width: 100%; max-height: 120px; object-fit: contain; }
-
-        .btn-favorito {
-            position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.9); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; z-index: 5; color: #cbd5e1; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s;
-        }
-        .btn-favorito.active { color: var(--francal-red); border-color: rgba(230,35,40,0.2); background: #fff5f5; }
-
+        .btn-favorito { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.9); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #cbd5e1; border: 1px solid #e2e8f0; cursor: pointer; }
+        .btn-favorito.active { color: var(--francal-red); background: #fff5f5; }
         .card-detalhes { flex: 1; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
-        .ref-categoria { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; display: block; }
-        .titulo-produto { font-size: 14px; font-weight: 600; line-height: 1.4; color: #1e293b; margin: 0 0 6px 0; }
+        .ref-categoria { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+        .titulo-produto { font-size: 14px; font-weight: 600; margin: 2px 0 6px; }
         .preco-produto { font-size: 16px; color: var(--success); font-weight: 700; margin-bottom: 12px; }
-
         .estoque-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
         .badge-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; text-align: center; }
-        .badge-item .cod { font-size: 8px; color: var(--text-muted); display: block; margin-bottom: 2px; font-weight: 500; }
-        .badge-item .tam { font-size: 12px; font-weight: 700; color: #334155; display: block; }
-        .badge-item .qtd { font-size: 10px; color: var(--accent); display: block; font-weight: 600; margin-top: 1px; }
-
-        #zoomModal {
-            display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.95); justify-content: center; align-items: center; overflow: hidden;
-        }
-        #zoomModal img { max-width: 90%; max-height: 85%; border-radius: 12px; transition: transform 0.15s ease; }
-        .close-zoom { position: absolute; top: 24px; right: 24px; color: #94a3b8; font-size: 36px; cursor: pointer; z-index: 10000; }
-        .zoom-hint { position: absolute; bottom: 24px; color: #cbd5e1; font-size: 13px; background: rgba(255,255,255,0.1); padding: 8px 20px; border-radius: 20px; }
-
-        .btn-relatorio {
-            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--francal-blue); color: white; padding: 14px 28px; border-radius: 30px; font-size: 13px; font-weight: 600; border: none; z-index: 1000; display: none; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(16,26,53,0.3); cursor: pointer;
-        }
-
-        /* Modal de Espelhos de Pedidos */
-        #modalEspelhosCliente {
-            display: none; position: fixed; inset: 0; z-index: 11000; background: rgba(15, 23, 42, 0.78);
-            align-items: center; justify-content: center; padding: 12px;
-        }
-        .modal-espelho-box {
-            background: #ffffff; color: #1e293b; width: 100%; max-width: 1020px; height: 92vh; max-height: 92vh;
-            border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0,0,0,0.35);
-        }
-        .modal-espelho-header {
-            background: #101a35; color: #ffffff; padding: 14px 18px; flex-shrink: 0;
-            display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-        }
-        .modal-espelho-header h2 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
-        .modal-espelho-header p { margin: 4px 0 0; font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
-        .btn-fechar-modal {
-            background: transparent; border: none; color: #cbd5e1; font-size: 28px; line-height: 1; cursor: pointer; padding: 0 4px;
-        }
-        .btn-fechar-modal:hover { color: #ffffff; }
-        .modal-espelho-toolbar {
-            background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; flex-shrink: 0;
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-        }
-        .toolbar-esquerda {
-            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        }
-        .toolbar-direita {
-            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-        }
-        .btn-expandir-todos {
-            background: #e2e8f0; color: #1e293b; border: none; padding: 7px 11px; border-radius: 8px;
-            font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-        }
-        .btn-expandir-todos:hover { background: #cbd5e1; }
-        .btn-gerar-pdf {
-            background: #e62328; color: #ffffff; border: none; padding: 9px 14px; border-radius: 8px;
-            font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn-gerar-pdf:hover { background: #b91c1c; }
-        .modal-espelho-body {
-            padding: 14px 16px; overflow-y: auto; flex: 1 1 auto; min-height: 0;
-            display: flex; flex-direction: column; gap: 12px; background: #f1f5f9;
-        }
-        .pedido-card {
-            border: 1px solid #cbd5e1; border-radius: 12px; overflow: visible; background: #ffffff; flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        }
-        .pedido-card-topo {
-            background: #f8fafc; padding: 10px 12px; border-radius: 12px 12px 0 0;
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-        }
-        .pedido-card-info { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12.5px; flex-wrap: wrap; }
-        .pedido-meta-texto { color: #475569; font-size: 11.5px; line-height: 1.35; }
-        .badge-cod-pedido {
-            background: #101a35; color: #ffffff; padding: 3px 8px; border-radius: 6px;
-            font-weight: 700; font-size: 11px; letter-spacing: 0.2px;
-        }
-        .badge-fantasia-pedido {
-            background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
-            padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;
-        }
+        .badge-item .cod { font-size: 8px; color: var(--text-muted); display: block; }
+        .badge-item .tam { font-size: 12px; font-weight: 700; display: block; }
+        .badge-item .qtd { font-size: 10px; color: var(--accent); font-weight: 600; display: block; }
+        #zoomModal { display: none; position: fixed; z-index: 9999; inset: 0; background: rgba(15,23,42,0.95); justify-content: center; align-items: center; }
+        #zoomModal img { max-width: 90%; max-height: 85%; border-radius: 12px; }
+        .close-zoom { position: absolute; top: 24px; right: 24px; color: #94a3b8; font-size: 36px; cursor: pointer; }
+        .btn-relatorio { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--francal-blue); color: white; padding: 14px 28px; border-radius: 30px; font-size: 13px; font-weight: 600; border: none; z-index: 1000; display: none; align-items: center; gap: 10px; cursor: pointer; }
+        #modalEspelhosCliente { display: none; position: fixed; inset: 0; z-index: 11000; background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 12px; }
+        .modal-espelho-box { background: #ffffff; color: #1e293b; width: 100%; max-width: 1020px; height: 92vh; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+        .modal-espelho-header { background: #101a35; color: #ffffff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .btn-fechar-modal { background: transparent; border: none; color: #cbd5e1; font-size: 28px; cursor: pointer; }
+        .modal-espelho-toolbar { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 10px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .toolbar-esquerda, .toolbar-direita { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .btn-expandir-todos { background: #e2e8f0; color: #1e293b; border: none; padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .btn-gerar-pdf { background: #e62328; color: #ffffff; border: none; padding: 9px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .modal-espelho-body { padding: 14px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; background: #f1f5f9; }
+        .pedido-card { border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
+        .pedido-card-topo { background: #f8fafc; padding: 10px 12px; border-radius: 12px 12px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+        .pedido-card-info { display: flex; align-items: center; gap: 8px; font-size: 12.5px; flex-wrap: wrap; }
+        .badge-cod-pedido { background: #101a35; color: #ffffff; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+        .badge-fantasia-pedido { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
         .pedido-card-acoes { display: flex; align-items: center; gap: 8px; font-size: 12px; flex-wrap: wrap; }
-        .badge-pos {
-            background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px;
-        }
-        .badge-qtt-resumo {
-            background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;
-        }
+        .badge-pos { background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; }
+        .badge-qtt-resumo { background: #dbeafe; color: #1d4ed8; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
         .valor-pedido { font-weight: 700; color: #0f766e; font-size: 14px; }
-        .btn-ver-itens {
-            background: #ffffff; border: 1px solid #94a3b8; color: #0f172a; padding: 6px 10px;
-            border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
-        }
-        .btn-ver-itens:hover { background: #e2e8f0; }
-        .pedido-itens-box {
-            display: none; padding: 10px 12px 12px; background: #ffffff;
-            border-top: 1px solid #cbd5e1; border-radius: 0 0 12px 12px; overflow-x: auto;
-        }
+        .btn-ver-itens { background: #ffffff; border: 1px solid #94a3b8; color: #0f172a; padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .pedido-itens-box { display: none; padding: 10px 12px 12px; background: #ffffff; border-top: 1px solid #cbd5e1; overflow-x: auto; }
         .tabela-itens-pedido { width: 100%; border-collapse: collapse; font-size: 12px; }
-        .tabela-itens-pedido th {
-            text-align: left; padding: 6px 8px; border-bottom: 2px solid #cbd5e1;
-            color: #334155; background: #f8fafc; position: sticky; top: 0;
-        }
-        .tabela-itens-pedido td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
-        .tabela-itens-pedido tr:last-child td { border-bottom: none; }
-        .tabela-itens-pedido tfoot td {
-            padding: 8px; border-top: 2px solid #cbd5e1; background: #f8fafc; font-weight: 700; color: #0f172a;
-        }
-        .col-qtt-item { font-weight: 700; color: #0f172a; }
-        .rodape-resumo-pedido {
-            margin-top: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1;
-            border-radius: 8px; display: none; justify-content: space-between; align-items: center;
-            font-size: 12px; font-weight: 700; color: #0f172a; gap: 8px;
-        }
-
-        /* === OTIMIZAÇÃO ESPECÍFICA PARA CELULAR (<= 640px) === */
-        @media (max-width: 640px) {
-            .controles-pesquisa-menu,
-            .box-login-senha {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .input-cliente-menu-wrap,
-            .input-senha-wrap,
-            .select-limite-pedidos,
-            .btn-lupa-pesquisar,
-            .btn-entrar-senha {
-                width: 100%;
-                flex: none;
-            }
-
-            #modalEspelhosCliente {
-                padding: 0;
-            }
-            .modal-espelho-box {
-                width: 100vw;
-                height: 100vh;
-                max-height: 100vh;
-                border-radius: 0;
-            }
-            .modal-espelho-header {
-                padding: 12px 14px;
-            }
-            .modal-espelho-header h2 {
-                font-size: 14.5px;
-            }
-            .modal-espelho-toolbar {
-                padding: 8px 12px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 8px;
-            }
-            .toolbar-esquerda,
-            .toolbar-direita {
-                justify-content: space-between;
-                width: 100%;
-            }
-            .btn-gerar-pdf {
-                padding: 8px 12px;
-                font-size: 12px;
-            }
-            .modal-espelho-body {
-                padding: 10px;
-                gap: 10px;
-            }
-            .pedido-card-topo {
-                padding: 10px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 8px;
-            }
-            .pedido-card-acoes {
-                justify-content: space-between;
-                border-top: 1px dashed #cbd5e1;
-                padding-top: 8px;
-            }
-            .pedido-itens-box {
-                padding: 8px;
-                overflow-x: visible;
-            }
-            .tabela-itens-pedido {
-                display: block;
-                width: 100%;
-            }
-            .tabela-itens-pedido thead,
-            .tabela-itens-pedido tfoot {
-                display: none;
-            }
-            .tabela-itens-pedido tbody {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-            }
-            .tabela-itens-pedido tbody tr {
-                display: grid;
-                grid-template-columns: 1fr auto;
-                grid-template-areas:
-                    "topo valor"
-                    "desc desc"
-                    "detalhe qtt";
-                gap: 4px 8px;
-                padding: 8px 10px;
-                border: 1px solid #e2e8f0;
-                border-radius: 8px;
-                background: #f8fafc;
-            }
-            .tabela-itens-pedido tbody tr td {
-                border: none;
-                padding: 0;
-                text-align: left !important;
-            }
-            .td-seq-cod {
-                grid-area: topo;
-                font-size: 11px;
-                font-weight: 700;
-                color: #334155;
-            }
-            .td-total-item {
-                grid-area: valor;
-                text-align: right !important;
-                font-size: 12.5px;
-                font-weight: 700;
-                color: #0f766e;
-            }
-            .td-desc-item {
-                grid-area: desc;
-                font-size: 12.5px;
-                font-weight: 600;
-                color: #0f172a;
-                line-height: 1.3;
-            }
-            .td-unit-un {
-                grid-area: detalhe;
-                font-size: 11px;
-                color: #475569;
-            }
-            .td-qtt-item {
-                grid-area: qtt;
-                text-align: right !important;
-                font-size: 12px;
-                font-weight: 700;
-                color: #1d4ed8;
-            }
-            .rodape-resumo-pedido {
-                display: flex;
-            }
-        }
+        .tabela-itens-pedido th, .tabela-itens-pedido td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        .tabela-itens-pedido tfoot td { border-top: 2px solid #cbd5e1; background: #f8fafc; font-weight: 700; }
     </style>
 </head>
 <body>
     <div id="zoomModal" onclick="if(event.target === this) closeZoom()">
         <span class="close-zoom" onclick="closeZoom()">&times;</span>
         <img id="imgZoomed" src="" alt="Zoom">
-        <div class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Use a roda do mouse para dar zoom</div>
     </div>
 
     <div id="tela-selecao">
-        <img src="https://images.uncyc.org/pt/thumb/8/8e/Francal_Logo.png/200px-Francal_Logo.png" style="max-width:130px; margin-bottom:14px;" onerror="this.style.display='none'">
         <h1>Painel Corporativo</h1>
-        <p>Selecione um catálogo ou pesquise espelhos de pedidos por cliente</p>
+        <p>Versão 100% estática — Catálogos e Espelhos de Pedidos (Partes JSON)</p>
 
         <div class="menu-botoes-row">
             <button class="btn-menu btn-menu-alimentos" onclick="abrirCatalogo('alimentos')">
@@ -474,7 +169,7 @@
         <div class="painel-pesquisa-menu">
             <div class="painel-topo-acesso">
                 <div class="painel-pesquisa-titulo">
-                    <i class="fa-solid fa-file-invoice"></i> Espelhos de Pedidos (8177) — Senha por CODUSUR / CODSUPERVISOR
+                    <i class="fa-solid fa-file-invoice"></i> Espelhos de Pedidos — Gestor / CODUSUR / CODSUPERVISOR
                 </div>
                 <div id="barraSessaoUsuario" class="barra-sessao-usuario">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -486,13 +181,7 @@
             <div id="boxLoginSenha" class="box-login-senha">
                 <div class="input-senha-wrap">
                     <i class="fa-solid fa-key" style="color:#64748b; margin-right:6px;"></i>
-                    <input
-                        type="password"
-                        id="inputSenhaAcesso"
-                        class="input-senha-acesso"
-                        placeholder="Digite sua senha de vendedor (CODUSUR) ou supervisor..."
-                        onkeydown="if(event.key === 'Enter') fazerLoginSenha()"
-                    >
+                    <input type="password" id="inputSenhaAcesso" class="input-senha-acesso" placeholder="Digite sua senha de gestor, vendedor (CODUSUR) ou supervisor..." onkeydown="if(event.key === 'Enter') fazerLoginSenha()">
                 </div>
                 <button type="button" class="btn-entrar-senha" onclick="fazerLoginSenha()">
                     <i class="fa-solid fa-lock-open"></i> Desbloquear Espelhos
@@ -503,16 +192,9 @@
             <div id="controlesPesquisaMenu" class="controles-pesquisa-menu">
                 <div class="input-cliente-menu-wrap">
                     <i class="fa-solid fa-user" style="color:#64748b; margin-right:6px;"></i>
-                    <input
-                        type="text"
-                        id="inputClienteMenu"
-                        class="input-cliente-menu"
-                        placeholder="Digite o código, nome ou fantasia..."
-                        onkeydown="if(event.key === 'Enter') confirmarPesquisaClienteMenu()"
-                    >
+                    <input type="text" id="inputClienteMenu" class="input-cliente-menu" placeholder="Digite o código, nome ou fantasia..." onkeydown="if(event.key === 'Enter') confirmarPesquisaClienteMenu()">
                 </div>
-
-                <select id="selectQtdPedidosMenu" class="select-limite-pedidos" title="Quantidade de pedidos">
+                <select id="selectQtdPedidosMenu" class="select-limite-pedidos">
                     <option value="ALL">Todos os pedidos</option>
                     <option value="1">1 pedido</option>
                     <option value="2">Até 2 pedidos</option>
@@ -520,10 +202,10 @@
                     <option value="4">Até 4 pedidos</option>
                     <option value="5">Até 5 pedidos</option>
                 </select>
-
                 <button type="button" class="btn-lupa-pesquisar" onclick="confirmarPesquisaClienteMenu()">
                     <i class="fa-solid fa-magnifying-glass"></i> Pesquisar
                 </button>
+                <div id="statusCargaDados" class="status-carga-dados"></div>
             </div>
 
             <div id="resultadosPesquisaMenu" class="resultados-rapidos-menu"></div>
@@ -13997,7 +13679,7 @@
             </div>
 
         </div>
-        <div id="empty-calcados" class="empty-state"><i class="fa-solid fa-box-open fa-2x" style="margin-bottom:10px;"></i><br>Nenhum calçado encontrado com os filtros atuais.</div>
+        <div id="empty-calcados" class="empty-state">Nenhum calçado encontrado com os filtros atuais.</div>
     </div>
 
     <div id="catalogo-alimentos" class="secao-catalogo">
@@ -24281,10 +23963,9 @@
             </div>
 
         </div>
-        <div id="empty-alimentos" class="empty-state"><i class="fa-solid fa-box-open fa-2x" style="margin-bottom:10px;"></i><br>Nenhum alimento encontrado com os filtros atuais.</div>
+        <div id="empty-alimentos" class="empty-state">Nenhum alimento encontrado com os filtros atuais.</div>
     </div>
 
-    <!-- MODAL DE ESPELHOS DE PEDIDOS POR CLIENTE -->
     <div id="modalEspelhosCliente" onclick="if(event.target === this) fecharModalEspelhos()">
         <div class="modal-espelho-box">
             <div class="modal-espelho-header">
@@ -24292,20 +23973,18 @@
                     <h2 id="espelhoClienteTitulo">Cliente</h2>
                     <p id="espelhoClienteSubtitulo"></p>
                 </div>
-                <button type="button" class="btn-fechar-modal" onclick="fecharModalEspelhos()" aria-label="Fechar">&times;</button>
+                <button type="button" class="btn-fechar-modal" onclick="fecharModalEspelhos()">&times;</button>
             </div>
-
             <div class="modal-espelho-toolbar">
                 <div class="toolbar-esquerda">
-                    <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; cursor:pointer; user-select:none;">
+                    <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; cursor:pointer;">
                         <input type="checkbox" id="checkTodosEspelhos" onchange="alternarTodosEspelhos(this.checked)" style="width:16px; height:16px;">
                         <span>Todos (<span id="qtdTotalEspelhos">0</span>)</span>
                     </label>
                     <button type="button" id="btnExpandirTodosItens" class="btn-expandir-todos" onclick="alternarTodosItensPedidos()">
-                        <i class="fa-solid fa-list-ul"></i> Expandir itens
+                        <i class="fa-solid fa-list-ul"></i> Recolher
                     </button>
                 </div>
-
                 <div class="toolbar-direita">
                     <span id="resumoSelecaoEspelhos" style="font-size:12px; font-weight:600; color:#475569;">0 sel. • R$ 0,00</span>
                     <button type="button" class="btn-gerar-pdf" onclick="gerarPDFEspelhosSelecionados()">
@@ -24313,7 +23992,6 @@
                     </button>
                 </div>
             </div>
-
             <div id="listaEspelhosPedidos" class="modal-espelho-body"></div>
         </div>
     </div>
@@ -24323,35 +24001,94 @@
     </button>
 
     <script>
-        let CLIENTES_AUTORIZADOS = [];
-        let TOKEN_SESSAO = sessionStorage.getItem('token_espelhos_8177') || '';
-        let DADOS_SESSAO = null;
+        const PARTES_PEDIDOS_JSON = ["dados_pedidos/pedidos_parte_1.json", "dados_pedidos/pedidos_parte_2.json"];
+        const CONTAS_ESTATICAS = [{"hash": "15d6253bd0a90a0f3c265f7ca52fd6d1b219543a42b2f4a52f54e9006ba86cd0", "codigo": "ALL", "perfil": "gestor", "nome": "Gestor Geral"}, {"hash": "dd0f1432531f0c576daf97afe147b8198f5ee0bebe04bf3017af17575a7e7836", "codigo": "1", "perfil": "supervisor", "nome": "Supervisor Cód. 1 (CODSUPERVISOR 1)"}, {"hash": "a6a155adf95dd47aaf7275e6c4802a1b5514bca3612ddf158edc63afdddd5cda", "codigo": "165", "perfil": "supervisor", "nome": "Supervisor Cód. 165 (CODSUPERVISOR 165)"}, {"hash": "0884dade7b41b97a77297a4c3b581d098d9ce5c6b195d19c718245516ab2f904", "codigo": "174", "perfil": "supervisor", "nome": "Supervisor Cód. 174 (CODSUPERVISOR 174)"}, {"hash": "a93739b73b1fbccaa7758fdb8fd9a97ab9a5d248e123e8722c37f9e019f53975", "codigo": "176", "perfil": "supervisor", "nome": "Supervisor Cód. 176 (CODSUPERVISOR 176)"}, {"hash": "26f9caa66bba7bd2b384616c45bdd6cb7c9da87c2aed3842dbce71a032dfde05", "codigo": "177", "perfil": "supervisor", "nome": "Supervisor Cód. 177 (CODSUPERVISOR 177)"}, {"hash": "5f52e3de859aaffe1ca4cfabe47140c64163f690f20a95ccf433ac3610542cf9", "codigo": "178", "perfil": "supervisor", "nome": "Supervisor Cód. 178 (CODSUPERVISOR 178)"}, {"hash": "486c740df8f3a41f11aa200675bfed338ef77f50d772a6afddf5aaa3c2fd1c2c", "codigo": "179", "perfil": "supervisor", "nome": "Supervisor Cód. 179 (CODSUPERVISOR 179)"}, {"hash": "93f97bf7853f7abcda32d08fecd69069dc75d14678322aa95bd5292eb62cee86", "codigo": "2", "perfil": "rca", "nome": "FRANCAL (CODUSUR 2)"}, {"hash": "f2c79d5e13397ca1ed556018f146ea25062c10776411b92308bd568eda1d7e79", "codigo": "500", "perfil": "rca", "nome": "FRANCAL (CODUSUR 500)"}, {"hash": "4444fa224b0d59c95604644ac8bae2ebbc696cc82f7f5813097e7718c759fc13", "codigo": "2051", "perfil": "rca", "nome": "LAGO DA PEDRA: ALDIONES ARAUJO-FL1 (CODUSUR 2051)"}, {"hash": "5f6f1e2ee2d74f31b18845be60a851d856b9f5121771676c6d65cbda7a900507", "codigo": "2105", "perfil": "rca", "nome": "SAO DOMINGOS: FRANCISCA ADEILMA SILV-FL3 (CODUSUR 2105)"}, {"hash": "8d72139f9d2fed48842b67e106c228cd2c5f53cbf160b25b328928f783e654bf", "codigo": "2106", "perfil": "rca", "nome": "BARRA DO CORDA:AURICELIA G DE ARAUJO-FL3 (CODUSUR 2106)"}, {"hash": "1808e6bb41e5b62785f038d2d47b04d1663da51e2e94e8b722063fc0e3b9115a", "codigo": "2107", "perfil": "rca", "nome": "ACAILANDIA: SARA HELI DE SOUSA LOPES-FL3 (CODUSUR 2107)"}, {"hash": "e2105480b9c9e553ea75cbcf148e623eba9e21d8fd76f8d910594148ba2f62b7", "codigo": "2108", "perfil": "rca", "nome": "GRAJAU: ALANA KELLY VITOR DANTAS-FL3 (CODUSUR 2108)"}, {"hash": "ac3f1428a2d407774fad865be540b4fb7ecfefeba7bf4b18868e2c7d0a123213", "codigo": "2109", "perfil": "rca", "nome": "COLINAS:DELCINA MARIA PEREIRA - FL3 (CODUSUR 2109)"}, {"hash": "e9edc047b0fab4009cf39a60fcbf5a8fb5903617606ae558badc3829c3d4a2d2", "codigo": "2110", "perfil": "rca", "nome": "S.R. DAS MANG : JEILTON F  DA SILVA -FL3 (CODUSUR 2110)"}, {"hash": "9c0e4d871865c0b3600439270040a0a96a2d9da7825b3848765fb4ee7da7a808", "codigo": "2111", "perfil": "rca", "nome": "PARAIBANO:PATRICIO RIBEIRO DE SOUZA NETO (CODUSUR 2111)"}, {"hash": "68aa45a9e38f524fa68e31e4d6e1dfa1fdec647b46264b7dc8dbffffa3f2bbb2", "codigo": "2113", "perfil": "rca", "nome": "FORTALEZA - DENIVAL LIMA TEXEIRA-FL3 (CODUSUR 2113)"}, {"hash": "01ece2b2a3bce750916d0ca42434bcb5878ff94439d175f4023114ddd4aceeb7", "codigo": "2114", "perfil": "rca", "nome": "GRAJAU- ANA PAULA SILVA VIANA-FL3 (CODUSUR 2114)"}, {"hash": "380e1d3f58e2121276538ed7ca9ee7b6c4cf7038f0cf52a6b4780271fc72a359", "codigo": "2115", "perfil": "rca", "nome": "IMPERATRIZ: EVANDRO SILVA VITAL-FL3 (CODUSUR 2115)"}, {"hash": "478e4e8c519f0c7d92ea6e3f1eb616514b09c12d4025f240921844d731b93a40", "codigo": "2116", "perfil": "rca", "nome": "IMPERATRIZ:ANDERSON SARAIVA (CODUSUR 2116)"}, {"hash": "481c12ad57c8117a7962b094eabfdacd89dc8d2c49ae96dba64d98be19f36451", "codigo": "2117", "perfil": "rca", "nome": "AMARANTE-ROGERIO LIMA DOS SANTOS -FL3 (CODUSUR 2117)"}, {"hash": "b9ece875b5c46f33409ff0f50ef2d5706908a084b045de5717bd1776dc872ef0", "codigo": "2118", "perfil": "rca", "nome": "BURITICUPU: VITOR GABRIEL DA C SILVA (CODUSUR 2118)"}, {"hash": "2feacf6c6a1dd8aec01de6126a94f5119a00029683906ffc3ea43f9fb4cc9b4e", "codigo": "2119", "perfil": "rca", "nome": "SUPERVISOR: DIEGO DA SILVA SANTOS-FL3 (CODUSUR 2119)"}, {"hash": "a287e42ebf75c0ea931cfcb376db2de5a5c88507e2c4013ceb6547e92ee53b5c", "codigo": "2120", "perfil": "rca", "nome": "ALTO PARNAIBA: ELESSANDRA S PIRES--FL3 (CODUSUR 2120)"}, {"hash": "bbfa927ed4f7ad4b2570317a7568f8ebcf13dbe242a0b76954fe7ac81f0a65da", "codigo": "2121", "perfil": "rca", "nome": "IMPERATRIZ:DIOGO GUIMARAES SANTOS-FL3 (CODUSUR 2121)"}, {"hash": "67e1c058dcb6942808461d7acc4037ba632c1bfb6ed9d9263723ecef3a6e8c7a", "codigo": "2122", "perfil": "rca", "nome": "RIACHAO:CARLOS HENRIQUE DOS SANTOS-FL3 (CODUSUR 2122)"}, {"hash": "0d9334d7e328f60f6c19c6b7d475a4c4fd1fd76d3b3f0d18afb81d727081203a", "codigo": "2123", "perfil": "rca", "nome": "ACAILANDIA: ELIZABETHE MELO CAMPOS-FL3 (CODUSUR 2123)"}, {"hash": "d55d4e9dbaa1627259ef1bb51b5c946bc608a955ea0bf2e796b713bbc835bee7", "codigo": "2124", "perfil": "rca", "nome": "P.FRANCO:  IVANA CARLA DA SILVA-FL3 (CODUSUR 2124)"}, {"hash": "1dd1e8b35a08add51484f7b70054379ce0433e97ea08bdac30aa050ea1377e04", "codigo": "2127", "perfil": "rca", "nome": "GRAJAU: FERNANDA FERREIRA LIMA (CODUSUR 2127)"}, {"hash": "71a45f73e5eddb40b140ed3883a486ce4ed5d52cfd497a36f34e8b2b6a7ab7cb", "codigo": "2128", "perfil": "rca", "nome": "IMPERATRIZ:MARCOS PEREIRA DE SOUSA (CODUSUR 2128)"}, {"hash": "aa018ce7d9aa9ad14985c151b9d784e154340c931c950fb70c1593318543ae08", "codigo": "2129", "perfil": "rca", "nome": "LEONES GERENTE ITZ (CODUSUR 2129)"}, {"hash": "b9a43f0ff680a0edf0fa23cdc800a56a362049b84baf8ff27ca9784eec9f551b", "codigo": "9088", "perfil": "rca", "nome": "BALSAS 2 : MARCUS VINICIUS SOUSA DA SILV (CODUSUR 9088)"}, {"hash": "d478025c36e60376dfe077a022bacf6eecdfe7ce4c3de33d6bc2965c2c2545aa", "codigo": "9090", "perfil": "rca", "nome": "P. DUTRA SKARLETH BRUNA O DA SILVA-FL3 (CODUSUR 9090)"}, {"hash": "11330261bb2290e202b979497086fd661ad93fc47e9fc4168148ed4b473541e8", "codigo": "9098", "perfil": "rca", "nome": "BALSAS :CARLOS GABRIEL DOS S LACERDA-FL3 (CODUSUR 9098)"}];
 
+        let TODOS_PEDIDOS_CARREGADOS = null;
+        let CLIENTES_AUTORIZADOS = [];
+        let DADOS_SESSAO = null;
         let catalogoAtivo = '';
         let categoriaCalcados = 'Todos';
         let categoriaAlimentos = 'Todos';
         let apenasFavoritos = false;
-        let scale = 1;
         let pedidosExibidosModal = [];
         let clienteEspelhoAtual = null;
         let todosItensExpandidos = true;
 
         function normalizarTexto(str) {
-            return (str || '').toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            return (str || '').toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
         }
-
         function somenteDigitos(str) {
             return (str || '').toString().replace(/\D+/g, '');
         }
-
-        function formatarBRL(valor) {
-            const num = Number(valor) || 0;
-            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        function limparCodJs(val) {
+            const s = String(val ?? '').trim();
+            if (!s || ['nan', 'none', 'null', '0', '-'].includes(s.toLowerCase())) return '';
+            return s.replace(/\.0+$/, '').trim();
         }
-
+        function formatarBRL(valor) {
+            return (Number(valor) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
         function formatarQtt(qtd) {
             const num = Number(qtd) || 0;
             return Number.isInteger(num) ? String(num) : num.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        async function sha256Hex(texto) {
+            const buf = new TextEncoder().encode(String(texto || ''));
+            const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function atualizarStatusCarga(texto) {
+            const el = document.getElementById('statusCargaDados');
+            if (!el) return;
+            if (!texto) {
+                el.style.display = 'none';
+                el.textContent = '';
+            } else {
+                el.style.display = 'block';
+                el.textContent = texto;
+            }
+        }
+
+        async function carregarTodasPartesPedidos() {
+            if (Array.isArray(TODOS_PEDIDOS_CARREGADOS)) {
+                return TODOS_PEDIDOS_CARREGADOS;
+            }
+            const acumulados = [];
+            for (let i = 0; i < PARTES_PEDIDOS_JSON.length; i++) {
+                const urlParte = PARTES_PEDIDOS_JSON[i];
+                atualizarStatusCarga(`Carregando base de pedidos (${i + 1}/${PARTES_PEDIDOS_JSON.length})...`);
+                const resp = await fetch(urlParte, { cache: 'no-store' });
+                if (!resp.ok) {
+                    throw new Error(`Falha ao carregar ${urlParte} (HTTP ${resp.status}).`);
+                }
+                const dadosParte = await resp.json();
+                if (Array.isArray(dadosParte)) {
+                    acumulados.push(...dadosParte);
+                }
+            }
+            TODOS_PEDIDOS_CARREGADOS = acumulados;
+            atualizarStatusCarga(`Base carregada: ${TODOS_PEDIDOS_CARREGADOS.length} cliente(s) em ${PARTES_PEDIDOS_JSON.length} arquivo(s).`);
+            return TODOS_PEDIDOS_CARREGADOS;
+        }
+
+        function pedidoPermitidoStatic(pedido, conta) {
+            if (!conta) return false;
+            if (conta.perfil === 'gestor') return true;
+            const codConta = limparCodJs(conta.codigo);
+            if (!codConta) return false;
+            if (conta.perfil === 'rca') return limparCodJs(pedido.codusur) === codConta;
+            if (conta.perfil === 'supervisor') return limparCodJs(pedido.codsupervisor) === codConta;
+            return false;
+        }
+
+        function filtrarClientesStatic(baseClientes, conta) {
+            return (baseClientes || []).map(cli => {
+                const pedidosOk = (cli.pedidos || []).filter(p => pedidoPermitidoStatic(p, conta));
+                return pedidosOk.length ? { ...cli, pedidos: pedidosOk } : null;
+            }).filter(Boolean);
         }
 
         function atualizarInterfaceSessao() {
@@ -24361,110 +24098,68 @@
             const textoUsuario = document.getElementById('textoUsuarioLogado');
             const boxResultados = document.getElementById('resultadosPesquisaMenu');
 
-            if (TOKEN_SESSAO && DADOS_SESSAO) {
+            if (DADOS_SESSAO) {
                 boxLogin.style.display = 'none';
                 barraSessao.style.display = 'inline-flex';
                 controlesPesquisa.style.display = 'flex';
-                const perfilLabel = DADOS_SESSAO.perfil === 'supervisor'
-                    ? `SUPERVISOR • CODSUPERVISOR ${DADOS_SESSAO.codigo}`
-                    : `VENDEDOR • CODUSUR ${DADOS_SESSAO.codigo}`;
+                let perfilLabel = `VENDEDOR • CODUSUR ${DADOS_SESSAO.codigo}`;
+                if (DADOS_SESSAO.perfil === 'gestor') perfilLabel = 'GESTOR • ACESSO TOTAL';
+                else if (DADOS_SESSAO.perfil === 'supervisor') perfilLabel = `SUPERVISOR • CODSUPERVISOR ${DADOS_SESSAO.codigo}`;
                 textoUsuario.textContent = `${DADOS_SESSAO.nome} (${perfilLabel})`;
             } else {
                 boxLogin.style.display = 'flex';
                 barraSessao.style.display = 'none';
                 controlesPesquisa.style.display = 'none';
                 boxResultados.style.display = 'none';
-                boxResultados.innerHTML = '';
+                atualizarStatusCarga('');
                 CLIENTES_AUTORIZADOS = [];
             }
         }
 
         function exibirErroLogin(msg) {
             const el = document.getElementById('msgErroLogin');
-            if (!el) return;
-            if (!msg) {
-                el.style.display = 'none';
-                el.textContent = '';
-            } else {
-                el.style.display = 'block';
-                el.textContent = msg;
-            }
+            el.style.display = msg ? 'block' : 'none';
+            el.textContent = msg || '';
         }
 
         async function fazerLoginSenha() {
             const inputSenha = document.getElementById('inputSenhaAcesso');
             const senha = (inputSenha?.value || '').trim();
             exibirErroLogin('');
-
             if (!senha) {
                 exibirErroLogin('Digite a sua senha para acessar os espelhos.');
                 return;
             }
-
-            try {
-                const resp = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ senha })
-                });
-                const data = await resp.json();
-                if (!resp.ok || !data.ok) {
-                    exibirErroLogin(data.erro || 'Senha inválida.');
-                    return;
-                }
-
-                TOKEN_SESSAO = data.token;
-                DADOS_SESSAO = data.usuario;
-                sessionStorage.setItem('token_espelhos_8177', TOKEN_SESSAO);
-                inputSenha.value = '';
-                await carregarEspelhosAutorizados();
-            } catch (e) {
-                exibirErroLogin('Erro ao conectar com o servidor local.');
-            }
-        }
-
-        async function carregarEspelhosAutorizados() {
-            if (!TOKEN_SESSAO) {
-                atualizarInterfaceSessao();
+            const h = await sha256Hex(senha);
+            const conta = CONTAS_ESTATICAS.find(c => c.hash === h);
+            if (!conta) {
+                exibirErroLogin('Senha inválida. Verifique sua senha de gestor, CODUSUR ou CODSUPERVISOR.');
                 return;
             }
+            DADOS_SESSAO = { codigo: conta.codigo, nome: conta.nome, perfil: conta.perfil };
+            sessionStorage.setItem('sessao_estatica_8177', JSON.stringify(DADOS_SESSAO));
+            inputSenha.value = '';
+            atualizarInterfaceSessao();
 
             try {
-                const resp = await fetch('/api/espelhos', {
-                    headers: { 'Authorization': 'Bearer ' + TOKEN_SESSAO }
-                });
-                if (resp.status === 401) {
-                    TOKEN_SESSAO = '';
-                    DADOS_SESSAO = null;
-                    sessionStorage.removeItem('token_espelhos_8177');
-                    atualizarInterfaceSessao();
-                    return;
-                }
-                const data = await resp.json();
-                if (resp.ok && data.ok) {
-                    DADOS_SESSAO = data.usuario;
-                    CLIENTES_AUTORIZADOS = Array.isArray(data.clientes) ? data.clientes : [];
-                    atualizarInterfaceSessao();
-                }
-            } catch (e) {
-                console.error('Falha ao carregar espelhos:', e);
+                const base = await carregarTodasPartesPedidos();
+                CLIENTES_AUTORIZADOS = filtrarClientesStatic(base, DADOS_SESSAO);
+            } catch (err) {
+                exibirErroLogin('Não foi possível ler os arquivos JSON de pedidos. Se abrir via file://, use um servidor estático ou publique no GitHub Pages.');
             }
         }
 
         function encerrarSessao() {
-            TOKEN_SESSAO = '';
             DADOS_SESSAO = null;
             CLIENTES_AUTORIZADOS = [];
-            sessionStorage.removeItem('token_espelhos_8177');
+            sessionStorage.removeItem('sessao_estatica_8177');
             fecharModalEspelhos();
             atualizarInterfaceSessao();
         }
 
         function obterLimitePedidosSelecionado() {
             const val = document.getElementById('selectQtdPedidosMenu')?.value || 'ALL';
-            if (val === 'ALL') return Infinity;
-            const n = parseInt(val, 10);
-            return Number.isNaN(n) ? Infinity : n;
+            return val === 'ALL' ? Infinity : (parseInt(val, 10) || Infinity);
         }
 
         function abrirCatalogo(tipo) {
@@ -24477,7 +24172,6 @@
             apenasFavoritos = false;
             atualizarBotaoFavorito();
             filtrarGeral(tipo);
-            window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         function voltarMenu() {
@@ -24485,15 +24179,13 @@
             document.getElementById('btnRel').style.display = 'none';
             document.getElementById('tela-selecao').style.display = 'flex';
             document.body.className = '';
-            catalogoAtivo = '';
         }
 
         function limparFiltros(tipo) {
-            let sufixo = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+            const sufixo = tipo.charAt(0).toUpperCase() + tipo.slice(1);
             document.getElementById('busca' + sufixo).value = '';
             document.getElementById('precoMin' + sufixo).value = '';
             document.getElementById('precoMax' + sufixo).value = '';
-
             if (tipo === 'calcados') {
                 document.getElementById('tamMinCalcados').value = '';
                 document.getElementById('tamMaxCalcados').value = '';
@@ -24501,7 +24193,6 @@
             } else {
                 categoriaAlimentos = 'Todos';
             }
-
             document.querySelectorAll('#catalogo-' + tipo + ' .btn-filtro').forEach(b => b.classList.remove('active'));
             document.querySelector('#catalogo-' + tipo + ' .btn-filtro[data-cat="Todos"]').classList.add('active');
             apenasFavoritos = false;
@@ -24509,182 +24200,110 @@
             filtrarGeral(tipo);
         }
 
-        function confirmarPesquisaClienteMenu() {
-            if (!TOKEN_SESSAO || !DADOS_SESSAO) {
+        async function confirmarPesquisaClienteMenu() {
+            if (!DADOS_SESSAO) {
                 exibirErroLogin('Faça login com sua senha primeiro.');
                 return;
             }
+            if (!Array.isArray(TODOS_PEDIDOS_CARREGADOS)) {
+                try {
+                    const base = await carregarTodasPartesPedidos();
+                    CLIENTES_AUTORIZADOS = filtrarClientesStatic(base, DADOS_SESSAO);
+                } catch (_) {
+                    exibirErroLogin('Erro ao carregar as partes JSON de pedidos.');
+                    return;
+                }
+            }
 
-            const input = document.getElementById('inputClienteMenu');
+            const termo = (document.getElementById('inputClienteMenu')?.value || '').trim();
             const boxResultados = document.getElementById('resultadosPesquisaMenu');
-            const termo = (input?.value || '').trim();
-
-            if (!Array.isArray(CLIENTES_AUTORIZADOS) || CLIENTES_AUTORIZADOS.length === 0) {
-                boxResultados.innerHTML = '<div style="padding:12px; font-size:12px; color:#64748b;">Nenhum pedido encontrado para este código no 8177.csv.</div>';
-                boxResultados.style.display = 'block';
-                return;
-            }
-
             if (!termo) {
-                boxResultados.innerHTML = '<div style="padding:12px; font-size:12px; color:#475569;">Digite o código, nome ou fantasia do cliente e clique na lupa para pesquisar.</div>';
+                boxResultados.innerHTML = '<div style="padding:12px; font-size:12px; color:#475569;">Digite o código, nome ou fantasia do cliente.</div>';
                 boxResultados.style.display = 'block';
                 return;
             }
-
             const qTexto = normalizarTexto(termo);
             const qDigitos = somenteDigitos(termo);
-
-            const encontrados = CLIENTES_AUTORIZADOS.filter(c => {
-                const matchId = normalizarTexto(c.id).includes(qTexto);
-                const matchNome = normalizarTexto(c.nome).includes(qTexto);
-                const matchFant = normalizarTexto(c.fant).includes(qTexto);
-                const matchDoc = qDigitos.length >= 2 && somenteDigitos(c.doc).includes(qDigitos);
-                return matchId || matchNome || matchFant || matchDoc;
-            });
-
-            if (encontrados.length === 0) {
-                boxResultados.innerHTML = '<div style="padding:12px; font-size:12px; color:#64748b;">Nenhum cliente autorizado encontrado para esse código, nome ou fantasia.</div>';
+            const encontrados = CLIENTES_AUTORIZADOS.filter(c =>
+                normalizarTexto(c.id).includes(qTexto) ||
+                normalizarTexto(c.nome).includes(qTexto) ||
+                normalizarTexto(c.fant).includes(qTexto) ||
+                (qDigitos.length >= 2 && somenteDigitos(c.doc).includes(qDigitos))
+            );
+            if (!encontrados.length) {
+                boxResultados.innerHTML = '<div style="padding:12px; font-size:12px; color:#64748b;">Nenhum cliente autorizado encontrado.</div>';
                 boxResultados.style.display = 'block';
                 return;
             }
-
             if (encontrados.length === 1) {
                 boxResultados.style.display = 'none';
                 abrirEspelhosCliente(CLIENTES_AUTORIZADOS.indexOf(encontrados[0]));
                 return;
             }
-
             const limite = obterLimitePedidosSelecionado();
             boxResultados.innerHTML = encontrados.slice(0, 40).map(c => {
                 const idxReal = CLIENTES_AUTORIZADOS.indexOf(c);
-                const qtdExibida = Math.min(c.pedidos.length, limite);
-                return `
-                    <button type="button" class="item-resultado-cliente" onclick="abrirEspelhosCliente(${idxReal})">
-                        <div>
-                            <div class="item-resultado-titulo">${c.id} — ${c.nome}</div>
-                            <div class="item-resultado-sub">${c.fant ? `Fantasia: ${c.fant} • ` : ''}${c.cid || ''}</div>
-                        </div>
-                        <span class="item-resultado-badge">${qtdExibida} de ${c.pedidos.length} pedido(s)</span>
-                    </button>
-                `;
+                return `<button type="button" class="item-resultado-cliente" onclick="abrirEspelhosCliente(${idxReal})">
+                    <div><div class="item-resultado-titulo">${c.id} — ${c.nome}</div><div class="item-resultado-sub">${c.fant || ''} • ${c.cid || ''}</div></div>
+                    <span class="item-resultado-badge">${Math.min(c.pedidos.length, limite)} de ${c.pedidos.length} pedido(s)</span>
+                </button>`;
             }).join('');
             boxResultados.style.display = 'block';
         }
 
         function abrirEspelhosCliente(indiceCliente) {
-            if (!TOKEN_SESSAO || !DADOS_SESSAO) {
-                exibirErroLogin('Sessão expirada. Digite sua senha novamente.');
-                return;
-            }
             document.getElementById('resultadosPesquisaMenu').style.display = 'none';
             const cliente = CLIENTES_AUTORIZADOS[indiceCliente];
             if (!cliente) return;
-
             clienteEspelhoAtual = cliente;
             const limite = obterLimitePedidosSelecionado();
-            const todosPedidos = Array.isArray(cliente.pedidos) ? cliente.pedidos : [];
+            const todosPedidos = cliente.pedidos || [];
             pedidosExibidosModal = Number.isFinite(limite) ? todosPedidos.slice(0, limite) : todosPedidos.slice();
-
             todosItensExpandidos = true;
-            atualizarTextoBotaoExpandirTodos();
-
-            const rotuloFiltro = Number.isFinite(limite)
-                ? `Até ${limite} de ${todosPedidos.length} pedido(s)`
-                : `${todosPedidos.length} pedido(s)`;
 
             document.getElementById('espelhoClienteTitulo').textContent = `${cliente.id} — ${cliente.nome}`;
-            document.getElementById('espelhoClienteSubtitulo').textContent =
-                `Acesso: ${DADOS_SESSAO.nome} • Fantasia: ${cliente.fant || '-'} • ${cliente.cid || '-'} • (${rotuloFiltro})`;
-
+            document.getElementById('espelhoClienteSubtitulo').textContent = `Acesso: ${DADOS_SESSAO.nome} • Fantasia: ${cliente.fant || '-'} • ${cliente.cid || '-'}`;
             document.getElementById('qtdTotalEspelhos').textContent = pedidosExibidosModal.length;
             document.getElementById('checkTodosEspelhos').checked = false;
 
             const container = document.getElementById('listaEspelhosPedidos');
-            if (pedidosExibidosModal.length === 0) {
-                container.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b; font-size:13px;">Nenhum pedido encontrado para este cliente.</div>';
-            } else {
-                container.innerHTML = pedidosExibidosModal.map((p, idx) => {
-                    const somaQtt = p.itens.reduce((acc, it) => acc + (Number(it.qtt) || 0), 0);
-                    const displayBox = todosItensExpandidos ? 'block' : 'none';
-                    const fantasiaPed = p.fant || cliente.fant || '-';
-                    return `
-                    <div class="pedido-card">
-                        <div class="pedido-card-topo">
-                            <label class="pedido-card-info">
-                                <input type="checkbox" class="chk-espelho-pedido" value="${idx}" onchange="atualizarResumoEspelhos()" style="width:17px; height:17px; cursor:pointer;">
-                                <span class="badge-cod-pedido">Cód. Pedido: #${p.ped}</span>
-                                <span class="badge-fantasia-pedido">Fantasia: ${fantasiaPed}</span>
-                                <span class="pedido-meta-texto">Data: <b>${p.dt}</b> • NF: ${p.nf} • RCA: ${p.rca} (CODUSUR: ${p.codusur}) • Sup: ${p.codsupervisor}</span>
-                            </label>
-                            <div class="pedido-card-acoes">
-                                <span class="badge-qtt-resumo">QTT: ${formatarQtt(somaQtt)}</span>
-                                <span class="badge-pos">Pos: ${p.pos}</span>
-                                <span class="valor-pedido">${formatarBRL(p.tot)}</span>
-                                <button type="button" id="btn_itens_${idx}" class="btn-ver-itens" onclick="toggleItensPedido(${idx})">
-                                    ${todosItensExpandidos ? 'Ocultar' : 'Ver'} (${p.itens.length})
-                                </button>
-                            </div>
-                        </div>
-                        <div id="itens_pedido_${idx}" class="pedido-itens-box" style="display:${displayBox};">
-                            <table class="tabela-itens-pedido">
-                                <thead>
-                                    <tr>
-                                        <th style="width:40px;">#</th>
-                                        <th>Cód</th>
-                                        <th>Produto</th>
-                                        <th>Un</th>
-                                        <th style="text-align:right;">QTT</th>
-                                        <th style="text-align:right;">V. Unit</th>
-                                        <th style="text-align:right;">Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${p.itens.map((it, iIdx) => `
-                                        <tr>
-                                            <td class="td-seq-cod">${iIdx + 1}. Cód: ${it.c}</td>
-                                            <td class="td-desc-item">${it.d}</td>
-                                            <td class="td-unit-un">Un: ${it.u} • Unit: ${formatarBRL(it.vu)}</td>
-                                            <td class="td-qtt-item">QTT: ${formatarQtt(it.qtt)}</td>
-                                            <td class="td-total-item">${formatarBRL(it.vt)}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                                <tfoot>
-                                    <tr>
-                                        <td colspan="4">Total do Pedido #${p.ped} (${p.itens.length} item(ns))</td>
-                                        <td style="text-align:right;" class="col-qtt-item">${formatarQtt(somaQtt)}</td>
-                                        <td></td>
-                                        <td style="text-align:right;">${formatarBRL(p.tot)}</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                            <div class="rodape-resumo-pedido" style="display:flex;">
-                                <span>Pedido #${p.ped} • QTT Total: ${formatarQtt(somaQtt)}</span>
-                                <span>Total: ${formatarBRL(p.tot)}</span>
-                            </div>
+            container.innerHTML = pedidosExibidosModal.map((p, idx) => {
+                const somaQtt = p.itens.reduce((acc, it) => acc + (Number(it.qtt) || 0), 0);
+                return `<div class="pedido-card">
+                    <div class="pedido-card-topo">
+                        <label class="pedido-card-info">
+                            <input type="checkbox" class="chk-espelho-pedido" value="${idx}" onchange="atualizarResumoEspelhos()">
+                            <span class="badge-cod-pedido">Cód. Pedido: #${p.ped}</span>
+                            <span class="badge-fantasia-pedido">Fantasia: ${p.fant || cliente.fant || '-'}</span>
+                            <span>Data: <b>${p.dt}</b> • NF: ${p.nf} • RCA: ${p.rca} (${p.codusur})</span>
+                        </label>
+                        <div class="pedido-card-acoes">
+                            <span class="badge-qtt-resumo">QTT: ${formatarQtt(somaQtt)}</span>
+                            <span class="badge-pos">Pos: ${p.pos}</span>
+                            <span class="valor-pedido">${formatarBRL(p.tot)}</span>
+                            <button type="button" id="btn_itens_${idx}" class="btn-ver-itens" onclick="toggleItensPedido(${idx})">Ocultar (${p.itens.length})</button>
                         </div>
                     </div>
-                `;
-                }).join('');
-            }
-
-            container.scrollTop = 0;
+                    <div id="itens_pedido_${idx}" class="pedido-itens-box" style="display:block;">
+                        <table class="tabela-itens-pedido">
+                            <thead><tr><th>#</th><th>Cód</th><th>Produto</th><th>Un</th><th>QTT</th><th>V. Unit</th><th>Total</th></tr></thead>
+                            <tbody>
+                                ${p.itens.map((it, iIdx) => `<tr>
+                                    <td>${iIdx + 1}</td><td>${it.c}</td><td>${it.d}</td><td>${it.u}</td>
+                                    <td>${formatarQtt(it.qtt)}</td><td>${formatarBRL(it.vu)}</td><td>${formatarBRL(it.vt)}</td>
+                                </tr>`).join('')}
+                            </tbody>
+                            <tfoot><tr><td colspan="4">Total Pedido #${p.ped}</td><td>${formatarQtt(somaQtt)}</td><td></td><td>${formatarBRL(p.tot)}</td></tr></tfoot>
+                        </table>
+                    </div>
+                </div>`;
+            }).join('');
             atualizarResumoEspelhos();
             document.getElementById('modalEspelhosCliente').style.display = 'flex';
         }
 
-        function atualizarTextoBotaoExpandirTodos() {
-            const btn = document.getElementById('btnExpandirTodosItens');
-            if (!btn) return;
-            btn.innerHTML = todosItensExpandidos
-                ? '<i class="fa-solid fa-compress-alt"></i> Recolher'
-                : '<i class="fa-solid fa-list-ul"></i> Expandir';
-        }
-
         function alternarTodosItensPedidos() {
             todosItensExpandidos = !todosItensExpandidos;
-            atualizarTextoBotaoExpandirTodos();
-
             pedidosExibidosModal.forEach((p, idx) => {
                 const box = document.getElementById(`itens_pedido_${idx}`);
                 const btn = document.getElementById(`btn_itens_${idx}`);
@@ -24692,274 +24311,135 @@
                 if (btn) btn.textContent = `${todosItensExpandidos ? 'Ocultar' : 'Ver'} (${p.itens.length})`;
             });
         }
-
         function toggleItensPedido(idx) {
             const box = document.getElementById(`itens_pedido_${idx}`);
             const btn = document.getElementById(`btn_itens_${idx}`);
-            const qtdItens = pedidosExibidosModal[idx]?.itens?.length ?? 0;
-            if (box) {
-                const vaiAbrir = box.style.display !== 'block';
-                box.style.display = vaiAbrir ? 'block' : 'none';
-                if (btn) btn.textContent = `${vaiAbrir ? 'Ocultar' : 'Ver'} (${qtdItens})`;
-            }
+            const qtd = pedidosExibidosModal[idx]?.itens?.length ?? 0;
+            const abrir = box.style.display !== 'block';
+            box.style.display = abrir ? 'block' : 'none';
+            if (btn) btn.textContent = `${abrir ? 'Ocultar' : 'Ver'} (${qtd})`;
         }
-
         function alternarTodosEspelhos(marcado) {
-            document.querySelectorAll('.chk-espelho-pedido').forEach(chk => {
-                chk.checked = marcado;
-            });
+            document.querySelectorAll('.chk-espelho-pedido').forEach(c => c.checked = marcado);
             atualizarResumoEspelhos();
         }
-
         function atualizarResumoEspelhos() {
             const todos = Array.from(document.querySelectorAll('.chk-espelho-pedido'));
             const marcados = todos.filter(c => c.checked);
-            const soma = marcados.reduce((acc, chk) => {
-                const ped = pedidosExibidosModal[parseInt(chk.value, 10)];
-                return acc + (ped ? Number(ped.tot) || 0 : 0);
-            }, 0);
-
-            document.getElementById('resumoSelecaoEspelhos').textContent =
-                `${marcados.length} sel. • ${formatarBRL(soma)}`;
-
-            const chkTodos = document.getElementById('checkTodosEspelhos');
-            if (chkTodos) {
-                chkTodos.checked = todos.length > 0 && marcados.length === todos.length;
-            }
+            const soma = marcados.reduce((acc, chk) => acc + (Number(pedidosExibidosModal[parseInt(chk.value, 10)]?.tot) || 0), 0);
+            document.getElementById('resumoSelecaoEspelhos').textContent = `${marcados.length} sel. • ${formatarBRL(soma)}`;
         }
-
         function fecharModalEspelhos() {
             document.getElementById('modalEspelhosCliente').style.display = 'none';
         }
 
         function gerarPDFEspelhosSelecionados() {
             if (!clienteEspelhoAtual) return;
-
             const selecionados = Array.from(document.querySelectorAll('.chk-espelho-pedido:checked'))
-                .map(chk => pedidosExibidosModal[parseInt(chk.value, 10)])
-                .filter(Boolean);
-
-            if (selecionados.length === 0) {
-                alert('Selecione pelo menos um pedido para gerar o PDF.');
-                return;
-            }
-
-            if (!window.jspdf || !window.jspdf.jsPDF) {
-                alert('Biblioteca jsPDF não carregada. Verifique sua conexão com a internet.');
-                return;
-            }
-
+                .map(chk => pedidosExibidosModal[parseInt(chk.value, 10)]).filter(Boolean);
+            if (!selecionados.length) return alert('Selecione pelo menos um pedido.');
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-
-            doc.setFont('helvetica', 'bold');
             doc.setFontSize(13);
             doc.text('ESPELHO DE PEDIDOS DO CLIENTE', 14, 15);
-
-            doc.setFont('helvetica', 'normal');
             doc.setFontSize(9.5);
             doc.text(`Cliente: ${clienteEspelhoAtual.id} - ${clienteEspelhoAtual.nome}`, 14, 22);
-            doc.text(`Fantasia: ${clienteEspelhoAtual.fant || '-'}   |   CNPJ/CPF: ${clienteEspelhoAtual.doc || '-'}`, 14, 27);
-            doc.text(`Cidade: ${clienteEspelhoAtual.cid || '-'}   |   Pedidos Selecionados: ${selecionados.length}`, 14, 32);
-
-            let yAtual = 38;
-            let totalGeral = 0;
-            let qttGeral = 0;
-
-            selecionados.forEach((ped) => {
-                const somaQttPed = ped.itens.reduce((acc, it) => acc + (Number(it.qtt) || 0), 0);
+            let yAtual = 28, totalGeral = 0, qttGeral = 0;
+            selecionados.forEach(ped => {
+                const qttPed = ped.itens.reduce((a, b) => a + (Number(b.qtt) || 0), 0);
                 totalGeral += Number(ped.tot) || 0;
-                qttGeral += somaQttPed;
-                const fantasiaPed = ped.fant || clienteEspelhoAtual.fant || '-';
-
-                if (yAtual > 258) {
-                    doc.addPage();
-                    yAtual = 15;
-                }
-
-                doc.setFillColor(241, 245, 249);
-                doc.rect(14, yAtual, 182, 7.5, 'F');
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(7.8);
-                doc.text(
-                    `Cód. Pedido: #${ped.ped} | Fantasia: ${fantasiaPed} | NF: ${ped.nf} | Data: ${ped.dt} | QTT: ${formatarQtt(somaQttPed)} | Total: ${formatarBRL(ped.tot)}`,
-                    16,
-                    yAtual + 5
-                );
-
-                const linhasTabela = ped.itens.map(it => [
-                    String(it.c),
-                    String(it.d),
-                    String(it.u),
-                    formatarQtt(it.qtt),
-                    formatarBRL(it.vu),
-                    formatarBRL(it.vt)
-                ]);
-
+                qttGeral += qttPed;
                 doc.autoTable({
-                    startY: yAtual + 8,
+                    startY: yAtual,
                     head: [['Cód', 'Produto', 'Un', 'QTT', 'V. Unit', 'V. Total']],
-                    body: linhasTabela,
-                    theme: 'grid',
-                    styles: { fontSize: 7.8, cellPadding: 1.4 },
-                    headStyles: { fillColor: [16, 26, 53], textColor: 255 },
-                    columnStyles: {
-                        0: { cellWidth: 18 },
-                        1: { cellWidth: 82 },
-                        2: { cellWidth: 12 },
-                        3: { cellWidth: 18, halign: 'right' },
-                        4: { cellWidth: 25, halign: 'right' },
-                        5: { cellWidth: 27, halign: 'right' }
-                    },
-                    margin: { left: 14, right: 14 }
+                    body: ped.itens.map(it => [String(it.c), String(it.d), String(it.u), formatarQtt(it.qtt), formatarBRL(it.vu), formatarBRL(it.vt)]),
+                    styles: { fontSize: 7.8 }
                 });
-
-                yAtual = doc.lastAutoTable.finalY + 7;
+                yAtual = doc.lastAutoTable.finalY + 8;
             });
-
-            if (yAtual > 272) {
-                doc.addPage();
-                yAtual = 20;
-            }
-
-            doc.setFont('helvetica', 'bold');
             doc.setFontSize(10.5);
-            doc.text(`QTT TOTAL COMPRADA: ${formatarQtt(qttGeral)}   |   TOTAL GERAL: ${formatarBRL(totalGeral)}`, 14, yAtual);
-
-            const nomeArquivoLimpo = String(clienteEspelhoAtual.nome || 'cliente')
-                .substring(0, 22)
-                .replace(/[^a-zA-Z0-9]/g, '_');
-            doc.save(`Espelho_Pedidos_${clienteEspelhoAtual.id}_${nomeArquivoLimpo}.pdf`);
+            doc.text(`QTT TOTAL: ${formatarQtt(qttGeral)} | TOTAL GERAL: ${formatarBRL(totalGeral)}`, 14, yAtual);
+            doc.save(`Espelho_${clienteEspelhoAtual.id}.pdf`);
         }
 
         function openZoom(url) {
-            const modal = document.getElementById('zoomModal');
-            const img = document.getElementById('imgZoomed');
-            img.src = url;
-            modal.style.display = 'flex';
-            scale = 1;
-            img.style.transform = `scale(${scale})`;
-            document.body.style.overflow = 'hidden';
+            document.getElementById('imgZoomed').src = url;
+            document.getElementById('zoomModal').style.display = 'flex';
         }
-
         function closeZoom() {
             document.getElementById('zoomModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
         }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeZoom();
-                fecharModalEspelhos();
-            }
-        });
-
-        document.getElementById('zoomModal').addEventListener('wheel', (e) => {
-            e.preventDefault();
-            scale += e.deltaY * -0.001;
-            scale = Math.min(Math.max(.5, scale), 4);
-            document.getElementById('imgZoomed').style.transform = `scale(${scale})`;
-        }, { passive: false });
-
         function setCategoria(btn, tipo) {
             const cat = btn.getAttribute('data-cat');
-            const ancestral = btn.closest('.filtros-abas');
-            ancestral.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('active'));
+            btn.closest('.filtros-abas').querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            if (tipo === 'calcados') categoriaCalcados = cat;
-            else categoriaAlimentos = cat;
-
+            if (tipo === 'calcados') categoriaCalcados = cat; else categoriaAlimentos = cat;
             filtrarGeral(tipo);
         }
-
         function filtrarGeral(tipo) {
             if (!tipo) return;
-
-            let sufixo = tipo.charAt(0).toUpperCase() + tipo.slice(1);
-            let busca = normalizarTexto(document.getElementById('busca' + sufixo).value);
-            let minPreco = parseFloat(document.getElementById('precoMin' + sufixo).value) || 0;
-            let maxPreco = parseFloat(document.getElementById('precoMax' + sufixo).value) || Infinity;
-
-            let categoriaAtual = (tipo === 'calcados') ? categoriaCalcados : categoriaAlimentos;
-            let cards = document.querySelectorAll('.card-' + tipo);
-            let favoritos = JSON.parse(localStorage.getItem('meusFavoritos') || '[]');
-
-            let minTam = 0, maxTam = Infinity;
-            if (tipo === 'calcados') {
-                minTam = parseInt(document.getElementById('tamMinCalcados').value) || 0;
-                maxTam = parseInt(document.getElementById('tamMaxCalcados').value) || Infinity;
-            }
+            const sufixo = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+            const busca = normalizarTexto(document.getElementById('busca' + sufixo).value);
+            const minPreco = parseFloat(document.getElementById('precoMin' + sufixo).value) || 0;
+            const maxPreco = parseFloat(document.getElementById('precoMax' + sufixo).value) || Infinity;
+            const catAtual = tipo === 'calcados' ? categoriaCalcados : categoriaAlimentos;
+            const favoritos = JSON.parse(localStorage.getItem('meusFavoritos') || '[]');
+            const minTam = tipo === 'calcados' ? (parseInt(document.getElementById('tamMinCalcados').value) || 0) : 0;
+            const maxTam = tipo === 'calcados' ? (parseInt(document.getElementById('tamMaxCalcados').value) || Infinity) : Infinity;
 
             let visiveis = 0;
-            cards.forEach(card => {
-                let searchContent = normalizarTexto(card.getAttribute('data-search'));
-                let cat = card.getAttribute('data-cat');
-                let idCard = card.getAttribute('data-id');
-                let precoCard = parseFloat(card.getAttribute('data-preco')) || 0;
-
-                let atendeTamanho = true;
-                if (tipo === 'calcados') {
-                    let tams = card.getAttribute('data-tamanhos').split(',').map(t => parseInt(t) || 0);
-                    atendeTamanho = tams.some(t => t >= minTam && t <= maxTam);
-                }
-
-                let atendePreco = (precoCard >= minPreco && precoCard <= maxPreco);
-                let atendeBusca = searchContent.includes(busca);
-                let atendeCat = (categoriaAtual === 'Todos' || cat === categoriaAtual);
-                let atendeFav = !apenasFavoritos || favoritos.includes(idCard);
-
-                if (atendeBusca && atendeCat && atendeFav && atendeTamanho && atendePreco) {
-                    card.style.display = 'flex';
-                    visiveis++;
-                } else {
-                    card.style.display = 'none';
-                }
+            document.querySelectorAll('.card-' + tipo).forEach(card => {
+                const okBusca = normalizarTexto(card.getAttribute('data-search')).includes(busca);
+                const okCat = catAtual === 'Todos' || card.getAttribute('data-cat') === catAtual;
+                const okFav = !apenasFavoritos || favoritos.includes(card.getAttribute('data-id'));
+                const preco = parseFloat(card.getAttribute('data-preco')) || 0;
+                const okPreco = preco >= minPreco && preco <= maxPreco;
+                const okTam = tipo !== 'calcados' || card.getAttribute('data-tamanhos').split(',').some(t => {
+                    const n = parseInt(t) || 0;
+                    return n >= minTam && n <= maxTam;
+                });
+                const mostrar = okBusca && okCat && okFav && okPreco && okTam;
+                card.style.display = mostrar ? 'flex' : 'none';
+                if (mostrar) visiveis++;
             });
-
-            document.getElementById('empty-' + tipo).style.display = (visiveis === 0) ? 'block' : 'none';
+            document.getElementById('empty-' + tipo).style.display = visiveis === 0 ? 'block' : 'none';
         }
-
         function toggleFavorito(id, btn, tipo) {
-            let favoritos = JSON.parse(localStorage.getItem('meusFavoritos') || '[]');
-            if (favoritos.includes(id)) {
-                favoritos = favoritos.filter(f => f !== id);
-                btn.classList.remove('active');
-            } else {
-                favoritos.push(id);
-                btn.classList.add('active');
-            }
-            localStorage.setItem('meusFavoritos', JSON.stringify(favoritos));
+            let favs = JSON.parse(localStorage.getItem('meusFavoritos') || '[]');
+            if (favs.includes(id)) { favs = favs.filter(x => x !== id); btn.classList.remove('active'); }
+            else { favs.push(id); btn.classList.add('active'); }
+            localStorage.setItem('meusFavoritos', JSON.stringify(favs));
             if (apenasFavoritos) filtrarGeral(tipo);
         }
-
         function toggleRelatorio() {
             apenasFavoritos = !apenasFavoritos;
             atualizarBotaoFavorito();
             filtrarGeral(catalogoAtivo);
         }
-
         function atualizarBotaoFavorito() {
-            let btn = document.getElementById('btnRel');
-            btn.innerHTML = apenasFavoritos ? '<i class="fa-solid fa-arrow-left"></i> VER TUDO' : '<i class="fa-solid fa-heart"></i> FAVORITOS';
-        }
-
-        function carregarFavoritos() {
-            let favoritos = JSON.parse(localStorage.getItem('meusFavoritos') || '[]');
-            document.querySelectorAll('.card').forEach(card => {
-                let id = card.getAttribute('data-id');
-                if (favoritos.includes(id)) {
-                    let favBtn = card.querySelector('.btn-favorito');
-                    if (favBtn) favBtn.classList.add('active');
-                }
-            });
+            document.getElementById('btnRel').innerHTML = apenasFavoritos
+                ? '<i class="fa-solid fa-arrow-left"></i> VER TUDO'
+                : '<i class="fa-solid fa-heart"></i> FAVORITOS';
         }
 
         window.onload = async function() {
-            carregarFavoritos();
-            atualizarInterfaceSessao();
-            if (TOKEN_SESSAO) {
-                await carregarEspelhosAutorizados();
+            const favs = JSON.parse(localStorage.getItem('meusFavoritos') || '[]');
+            document.querySelectorAll('.card').forEach(c => {
+                if (favs.includes(c.getAttribute('data-id'))) c.querySelector('.btn-favorito')?.classList.add('active');
+            });
+            const salva = sessionStorage.getItem('sessao_estatica_8177');
+            if (salva) {
+                try {
+                    DADOS_SESSAO = JSON.parse(salva);
+                    atualizarInterfaceSessao();
+                    const base = await carregarTodasPartesPedidos();
+                    CLIENTES_AUTORIZADOS = filtrarClientesStatic(base, DADOS_SESSAO);
+                } catch (_) {
+                    DADOS_SESSAO = null;
+                    atualizarInterfaceSessao();
+                }
+            } else {
+                atualizarInterfaceSessao();
             }
         };
     </script>
